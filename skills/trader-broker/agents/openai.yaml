@@ -1,0 +1,3 @@
+interface:
+  display_name: "Paper Ticket Desk"
+  short_description: "Review and confirm one local paper ticket at a time"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Market Scanner"
+  short_description: "Scan historical or delayed bars for intraday setups"

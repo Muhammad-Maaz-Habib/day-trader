@@ -1,0 +1,36 @@
+{
+  "trader-alerts": {
+    "alerts.py": "542017737374347e7ed287298ef6ded5d994f03ea04dc7e358cb5c55ce315525"
+  },
+  "trader-analyst": {
+    "facts.py": "34ff68ed636e78fc33d027dc2809ba20430464cf43fa1e74100527c9e47648d1"
+  },
+  "trader-broker": {
+    "paper.py": "c6c009d17a0a70808b79a7cfae1e82f7d3e55a3fe446dda087bfffd9b6d9cc8f",
+    "ticket.py": "93f980f9b510c4543cb87169e13151281cc8530020fe28c9020265ec8b119611"
+  },
+  "trader-budget": {
+    "size.py": "6e47a02c3627030b1f0df01051a973564f1171ccd07c9c96b261219a6bf763ee"
+  },
+  "trader-entry": {
+    "entry.py": "9dc52f3915ffc514cdfd073dd09eda4c93c605416d263d07d62032a672cf3b74"
+  },
+  "trader-exit": {
+    "exit.py": "55be94bc30c160c50428012d910477ceebd1ddfc7ee796d1ca8f1015c525a821"
+  },
+  "trader-news": {
+    "news.py": "babfef9ce4f6a0c201e76f29f1f85f53f03fb283df4a1b8678b65366c36b21cd"
+  },
+  "trader-pelosi": {
+    "ptr.py": "68dc5d0193ea832d72e03ce5e2f5173833882b8325218eec8a430eba00bec514"
+  },
+  "trader-risk": {
+    "check.py": "5b5167cc18bfe3d64b1ac6c24918f7cab47a15b16c7fa8a83148e93b3c1c5fb8"
+  },
+  "trader-scanner": {
+    "scan.py": "7f13920b909b5148ae8f48adb94df6798bd4570fe08235671ce086a10cc8e56b"
+  },
+  "trader-timemachine": {
+    "timemachine.py": "6528443331e674a0ab6b99f97262c951b0bd88923537b2e8d3f25a68f292f274"
+  }
+}

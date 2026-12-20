@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss version="2.0">
+    <channel>
+        <copyright>Copyright (c) 2026 Yahoo Inc. All rights reserved.</copyright>
+        <description>Latest Financial News for KO</description>
+        <image>
+            <height>45</height>
+            <link>https://finance.yahoo.com/fixture/yahoo-KO/4</link>
+            <title>Yahoo! Finance: KO News</title>
+            <url>https://example.invalid/icon</url>
+            <width>144</width>
+        </image>
+<item>
+            <description>Key TakeawaysChevron yields 3. 4%, and Coca-Cola 2.</description>
+            <guid>yahoo-KO-story-0</guid>
+            <link>https://finance.yahoo.com/fixture/yahoo-KO/5</link>
+            <pubDate>Tue, 13 Oct 2026 20:02:03 +0000</pubDate>
+            <title>Coca-Cola or Chevron: The One Dividend Stock I’d Hold for the Next 20 Years</title>
+        </item>
+        <item>
+            <description>Coca-Cola has handed income investors a bigger check every year for six decades, but last year its dividend bill outpaced its free cash flow by billions. Whether that gap signals trouble or a one-time blip could define the next ten years of raises.</description>
+            <guid>yahoo-KO-story-1</guid>
+            <link>https://finance.yahoo.com/fixture/yahoo-KO/6</link>
+            <pubDate>Tue, 13 Oct 2026 18:45:42 +0000</pubDate>
+            <title>Coca-Cola Has Raised Dividends for 63 Years. Can It Make It Another Decade?</title>
+        </item>
+        <item>
+            <description>Here is how Coca-Cola (KO) and Grocery Outlet Holding Corp. (GO) have performed compared to their sector so far this year.</description>
+            <guid>yahoo-KO-story-2</guid>
+            <link>https://finance.yahoo.com/fixture/yahoo-KO/7</link>
+            <pubDate>Tue, 13 Oct 2026 12:40:02 +0000</pubDate>
+            <title>Is Coca-Cola (KO) Stock Outpacing Its Consumer Staples Peers This Year?</title>
+        </item>
+        <item>
+            <description>PEP trades near its 52-week low as North American weakness, margin pressures and reduced earnings expectations raise questions about its recovery prospects.</description>
+            <guid>yahoo-KO-story-3</guid>
+            <link>https://finance.yahoo.com/fixture/yahoo-KO/8</link>
+            <pubDate>Tue, 13 Oct 2026 15:37:00 +0000</pubDate>
+            <title>PepsiCo Trades Near 52-Week Low: Should You Buy Now or Wait?</title>
+        </item>
+        <language>en-US</language>
+        <lastBuildDate>Wed, 14 Oct 2026 02:33:31 +0000</lastBuildDate>
+        <link>https://finance.yahoo.com/fixture/yahoo-KO/9</link>
+        <title>Yahoo! Finance: KO News</title>
+    </channel>
+</rss>

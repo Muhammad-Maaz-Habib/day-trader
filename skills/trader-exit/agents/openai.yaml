@@ -1,0 +1,3 @@
+interface:
+  display_name: "Exit Planner"
+  short_description: "Plan stops, price targets and a time to close"

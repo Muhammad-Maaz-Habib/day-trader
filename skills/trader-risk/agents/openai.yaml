@@ -1,0 +1,3 @@
+interface:
+  display_name: "Paper Risk Check"
+  short_description: "Check proposed paper trades against account limits"

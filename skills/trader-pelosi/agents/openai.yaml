@@ -1,0 +1,3 @@
+interface:
+  display_name: "Congressional Disclosures"
+  short_description: "Read public House transaction reports and filing delays"

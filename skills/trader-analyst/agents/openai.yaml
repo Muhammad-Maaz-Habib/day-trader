@@ -1,0 +1,3 @@
+interface:
+  display_name: "Filings Analyst"
+  short_description: "Read public SEC filings and compare company fundamentals"

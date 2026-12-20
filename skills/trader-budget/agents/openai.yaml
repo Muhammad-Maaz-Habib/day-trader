@@ -1,0 +1,3 @@
+interface:
+  display_name: "Position Sizing"
+  short_description: "Size a paper proposal against a budget and stop"

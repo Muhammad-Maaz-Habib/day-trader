@@ -1,0 +1,3 @@
+interface:
+  display_name: "Market News"
+  short_description: "Check headlines, filings and watchlist catalysts"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Price Alerts"
+  short_description: "Check local price alerts and the New York market clock"

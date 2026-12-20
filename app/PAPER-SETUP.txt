@@ -1,0 +1,100 @@
+Day Trader Paper    /    One-time read-only verification
+=========================================================
+
+This guide covers only the optional one-time reader. It never saves keys.
+For ongoing operation, read README.txt and use Save profile in the panel.
+That separate feature stores a paper profile in Windows Credential Manager.
+
+Start from the Windows desktop
+------------------------------
+1. Close and reopen Day Trader Paper to load the updated launcher. Choose
+   Paper account setup. Its first page is the offline rehearsal.
+2. Optional rehearsal only. Choose Load mock inputs and Run mock check.
+   The markers and numbers are fictional. No credential belongs here.
+3. Choose Review one-time check. Review the fixed host and five reads.
+   Close the window to decline. Opening this page sends nothing.
+4. Only if you approve, select the authorization checkbox and click
+   Approve once. This opens a fresh masked form and starts a two-minute
+   timer. Approval alone cannot send a request.
+5. Confirm in your own dashboard that you are using the intended PAPER
+   account. Stop screen sharing and recording. Type its key ID and secret
+   or paste into the masked fields with Ctrl+V or right-click. Ctrl+C
+   copies the selected value in full. Clear any clipboard history yourself.
+   Never put values into a chat, terminal, file, log or screenshot.
+6. Click Verify once when ready. This starts a real HTTPS check. Each
+   request carries the paper credentials to the paper host. If you
+   prefer to stop, use Cancel and close, Escape or the window close button.
+7. Compare the displayed USD cash, equity, position count, recent order
+   count, account restriction indicator and market status with your paper
+   dashboard. The order count is limited to the latest 20 top-level orders.
+   Close the result. It also closes after two minutes. No permission for
+   another check remains. A new attempt requires a new local approval.
+
+Privacy and cancellation
+------------------------
+The verification runs in a dedicated Windows process. The trading worker,
+broker SDK, journal and historical simulator have no role in the check.
+The CLI verify command remains blocked. There is no automatic verification
+on startup, sign-in, entry, timer, rehearsal, or approval.
+
+The form clears on Verify. The helper holds the pair in memory only for
+the current request sequence. On completion, failure, cancellation or
+expiry it drops the references, closes connections and clears any remaining
+fields. There is no saved approval, credential store, local account log,
+verification flag or result export. Python and Tk cannot guarantee physical
+erasure of every transient memory copy. Use a trusted private desktop.
+
+Check time is capped at 30 seconds or the remainder of the two-minute
+session, whichever is shorter. Socket operations have up to six seconds.
+Cancel stops subsequent reads and attempts to interrupt an active connection.
+It cannot recall a request already sent. There are no automatic retries.
+
+Read-only scope
+---------------
+The only target is https://paper-api.alpaca.markets on port 443.
+The helper enforces a direct TLS 1.2 or 1.3 connection, certificate chain
+and hostname validation against the local CA bundle, and no redirects,
+proxies, cookies, debug logging or alternative host. Only these GETs are
+permitted, in this sequence. Both date values use the current New York day.
+
+  GET /v2/account
+  GET /v2/positions
+  GET /v2/orders?status=all&limit=20&direction=desc&nested=true
+  GET /v2/clock
+  GET /v2/calendar?start=YYYY-MM-DD&end=YYYY-MM-DD
+
+The check stops on an error, redirect, invalid data, inconsistent calendar
+or stale clock. This read-only check allows the broker clock to be up
+to 2 seconds ahead or 15 seconds behind the PC. The New York date and
+market calendar must still agree. Trading clock rules are unchanged.
+The check reads an active USD account and reports restrictions.
+A failed check grants no access. Check your PC clock and the paper account
+locally if needed. Do not send credentials for troubleshooting.
+
+The helper enforces read-only access. The broker-issued pair may have
+broader powers. Closing the window does not revoke a broker key. If a key
+may have been exposed, use the paper account's credential controls to
+revoke or rotate it and confirm the old pair is inactive. Review account
+activity. No order placement, modification or cancellation, autonomous
+execution, live trading or continuous access is included.
+
+Implementation and tests
+------------------------
+paper_setup.py      Isolated review and masked consent window
+paper_check.py      Exact request scope, field handling, reply validation
+paper_verify.py     One-use session, TLS connector and cancellation
+main.py             Separate launcher and CLI verification block
+validate_setup.py   Offline checks with mocked HTTP and blocked sockets
+test_paper_setup.py and test_paper_verify.py    Test cases
+
+The reader uses the already installed local Python 3.13.9 runtime with
+OpenSSL 3.0.18 and isolated copies of the existing certifi and tzdata
+packages. The trading runtime and risk controls remain separate.
+
+To rerun only the offline setup checks from the forward folder, use
+
+  .\reader\Scripts\python.exe -I -B -X utf8 .\app\validate_setup.py
+
+Read verification\paper-setup-tests.txt or choose Test results on the
+setup page. Mocks cannot establish that your credentials, paper account,
+network, or a real broker response will pass.

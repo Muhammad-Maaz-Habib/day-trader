@@ -1,0 +1,3 @@
+interface:
+  display_name: "Entry Timer"
+  short_description: "Evaluate completed bars for a paper entry signal"
