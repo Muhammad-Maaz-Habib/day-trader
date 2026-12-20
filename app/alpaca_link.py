@@ -20,8 +20,6 @@ from alpaca.trading.requests import (
     StopLossRequest,
     TakeProfitRequest,
 )
-from requests import Session
-
 from authorization import PaperGate
 from policy import (
     NY,
@@ -37,6 +35,7 @@ from policy import (
     utcnow,
     whole,
 )
+from requests import Session
 
 
 class Broker(Protocol):
@@ -78,6 +77,9 @@ class PinnedSession(Session):
             connection_release()
         self.gate.connected()
         if request.method != "GET":
+            from policy import observer_only
+
+            require(not observer_only(self.gate.j), "Cloud transport is GET-only")
             self.gate.consume(request.method, urlsplit(request.url).path, request.body)
             self.gate.dispatched = True
         kw.update(allow_redirects=False, timeout=(3.05, 8), verify=True, proxies={})

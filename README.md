@@ -1,5 +1,7 @@
 # Day Trader
 
+**Northflank preparation** · [Connect the private repository and build without deploying](NORTHFLANK.md). The Docker image checks its runtime and exits by default. It cannot place orders.
+
 A local paper-only trading engine for long US equities. The stable branch is `main`. The separate `cloud-deployment` branch contains the Northflank build and operator guide.
 
 ## Safe starting point

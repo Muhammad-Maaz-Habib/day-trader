@@ -21,6 +21,9 @@ def permit(db, confirmed, trial=False):
     from placement import location
 
     location(db)
+    from policy import observer_only
+
+    require(not observer_only(db), "Cloud observation cannot authorize trading")
     # The single caller in normal operation is the panel's explicit confirmation.
     require(confirmed is True and db.scope == "forward", "Interactive confirmation required")
     config()
@@ -108,6 +111,9 @@ class PaperGate:
     def authorized(self, entry=False):
         self.connected()
         j = self.j
+        from policy import observer_only
+
+        require(not observer_only(j), "Cloud order traffic disabled")
         require(
             j.get("armed") == "1"
             and j.get("approved_account") == self.account

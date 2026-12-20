@@ -9,13 +9,12 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 from urllib.parse import urlsplit
 
-import requests
-
 import alpaca_link as link
 import authorization
 import main
 import market
 import reporting
+import requests
 import sdk_replay
 import vault
 from engine import Engine
@@ -165,6 +164,29 @@ class Wire(unittest.TestCase):
             authorization.permit(self.db, False)
         with self.assertRaises(SafetyError):
             self.b.sdk._session.delete(PAPER + "/v2/orders/" + sdk_replay.ORDER)
+        self.assertEqual({m for m, p in self.sent}, {"GET"})
+
+    def test_cloud_read_only_even_if_the_journal_claims_approval(self):
+        self.db.observer_only = True
+        with self.assertRaises(SafetyError):
+            authorization.permit(self.db, True)
+        for key, value in {
+            "armed": "1",
+            "mode": "active",
+            "approved_account": self.account,
+            "approved_version": "1",
+        }.items():
+            self.db.set(key, value)
+        with self.assertRaises(SafetyError):
+            self.gate.authorized()
+        with self.assertRaises(SafetyError):
+            main.pulse(self.db, self.e)
+        with patch.object(self.gate, "consume") as dispatch:
+            with self.assertRaises(SafetyError):
+                self.b.sdk._session.post(PAPER + "/v2/orders", json={})
+            with self.assertRaises(SafetyError):
+                self.b.sdk._session.delete(PAPER + "/v2/orders/" + sdk_replay.ORDER)
+            dispatch.assert_not_called()
         self.assertEqual({m for m, p in self.sent}, {"GET"})
 
     def test_stale_preflight_or_emergency(self):

@@ -132,6 +132,7 @@ def status(j):
         "state": j.get("result", "No broker data"),
         "verified": verified,
         "ready": verified
+        and not getattr(j, "observer_only", False)
         and j.get("data_ready") == "1"
         and j.get("shutdown") != "1"
         and j.get("mode", "off") in ("off", "paused")
@@ -165,6 +166,10 @@ def pulse(j, engine):
     gate.connected()
     j.set("stage", "account and reconciliation")
     armed = j.get("armed") == "1"
+    from policy import observer_only
+
+    if observer_only(j):
+        require(not armed and j.get("mode", "off") == "off", "Unexpected cloud approval state")
     if armed:
         result = engine.tick()
         s = engine.b.last
@@ -661,8 +666,8 @@ def panel(j):
 
 
 def launch_oci(j):
-    import re
     import ipaddress
+    import re
 
     folder = DATA / "oci"
     lock = j.get("cloud_lock")

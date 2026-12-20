@@ -21,6 +21,11 @@ VERSION = "orb15-mid-1r-v1"
 BUDGET = 5000
 
 
+def observer_only(journal):
+    # The container adds a root-owned marker, independent of runtime secrets.
+    return (ROOT / ".observer-only").is_file() or getattr(journal, "observer_only", False) is True
+
+
 # Unapproved legacy paths and the CLI fail closed. Only the panel can arm
 # the account-bound paper transport. There is no live configuration.
 class SafetyError(Exception):
